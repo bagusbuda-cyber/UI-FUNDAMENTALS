@@ -1,17 +1,17 @@
-# flutter_ui_fundamentals
+# Flutter UI Fundamentals
 
-A new Flutter project.
+Worksheet praktikum Pemrograman Mobile — **Made Bagus Buda Ariawan** (NIM: `2415051064`).
 
-## Getting Started
+## Struktur Folder
+- `lib/main.dart`: Entry point & tema Material 3 (`ColorScheme.fromSeed`).
+- `lib/models/topic_item.dart`: Model data topik (`TopicItem.fromJson`).
+- `lib/data/student_data_loader.dart`: Loader data JSON lokal via `rootBundle`.
+- `lib/widgets/student_header_card.dart`: Kartu header mahasiswa responsif.
+- `lib/screens/json_topics_page.dart`: Halaman daftar topik & progres.
+- `lib/screens/topic_detail_page.dart`: Halaman detail topik & navigasi kembali.
+- `assets/data/student_data.json`: Sumber data JSON lokal.
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Menjalankan Proyek
+```bash
+flutter pub get
+flutter run
