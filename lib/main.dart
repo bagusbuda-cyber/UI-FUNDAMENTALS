@@ -16,46 +16,46 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(
-          title: const Text('Flutter UI Fundamentals - Tahap 5'),
+          title: const Text('Flutter UI Fundamentals - Tahap 6'),
         ),
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const CircleAvatar(
-                  radius: 46,
-                  backgroundImage: AssetImage('assets/images/profile.jpg'),
-                  child: Icon(Icons.person, size: 40),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  studentName,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  studentId,
-                  style: const TextStyle(fontSize: 16),
-                ),
-                const SizedBox(height: 8),
-                const Text(
-                  'Tertarik membangun aplikasi mobile Flutter yang responsif dan terintegrasi backend.',
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 12),
-                const Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.phone_android),
-                    SizedBox(width: 8),
-                    Text('Mobile Programming Student'),
-                  ],
-                ),
-              ],
-            ),
+        body: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.person, size: 64),
+              const SizedBox(height: 12),
+              Text(
+                studentName,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              ),
+              Text(studentId),
+              const SizedBox(height: 24),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: const [
+                  Column(
+                    children: [
+                      Text('8', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                      Text('Widget'),
+                    ],
+                  ),
+                  Column(
+                    children: [
+                      Text('4', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                      Text('Layout'),
+                    ],
+                  ),
+                  Column(
+                    children: [
+                      Text('1', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                      Text('State'),
+                    ],
+                  ),
+                ],
+              ),
+            ],
           ),
         ),
       ),
