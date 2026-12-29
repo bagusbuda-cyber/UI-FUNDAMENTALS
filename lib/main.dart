@@ -12,72 +12,44 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final topics = [
+  {'title': 'Git & GitHub', 'subtitle': 'Version control', 'done': true},
+  {'title': 'Dart Fundamentals', 'subtitle': 'Language basics', 'done': true},
+  {'title': 'Flutter UI Fundamentals', 'subtitle': 'Widgets & layout', 'done': false},
+  {'title': '$studentId - $studentName', 'subtitle': 'Pemilik aplikasi', 'done': false},
+];
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(
-          title: const Text('Flutter UI Fundamentals - Tahap 9'),
+          title: const Text('Flutter UI Fundamentals - Tahap 10'),
         ),
-        body: const Padding(
-          padding: EdgeInsets.all(16),
-          child: GreetingCard(),
-        ),
-      ),
-    );
-  }
-}
-
-class GreetingCard extends StatefulWidget {
-  const GreetingCard({super.key});
-
-  @override
-  State<GreetingCard> createState() => _GreetingCardState();
-}
-
-class _GreetingCardState extends State<GreetingCard> {
-  final TextEditingController controller = TextEditingController();
-  String message = 'Belum ada pesan';
-
-  @override
-  void dispose() {
-    controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+        body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              '$studentId - $studentName',
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: controller,
-              decoration: const InputDecoration(
-                labelText: 'Masukkan pesan',
-                border: OutlineInputBorder(),
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Text(
+                '$studentId - $studentName',
+                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
               ),
             ),
-            const SizedBox(height: 12),
-            ElevatedButton(
-              onPressed: () {
-                setState(() {
-                  message = controller.text.trim().isEmpty
-                      ? 'Input masih kosong'
-                      : controller.text.trim();
-                });
-              },
-              child: const Text('Tampilkan'),
+            Expanded(
+              child: ListView.builder(
+                itemCount: topics.length,
+                itemBuilder: (context, index) {
+                  final item = topics[index];
+                  final bool isDone = item['done'] == true;
+                  return ListTile(
+                    leading: Icon(
+                      isDone ? Icons.check_circle : Icons.circle_outlined,
+                    ),
+                    title: Text(item['title'] as String),
+                    subtitle: Text(item['subtitle'] as String),
+                  );
+                },
+              ),
             ),
-            const SizedBox(height: 12),
-            Text('Hasil: $message'),
           ],
         ),
       ),
