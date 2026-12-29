@@ -1,0 +1,24 @@
+{
+  "student": {
+    "nim": "2415051064",
+    "name": "Made Bagus Buda Ariawan",
+    "course": "Pemrograman Mobile"
+  },
+  "topics": [
+    {
+      "title": "Git & GitHub",
+      "subtitle": "Version control",
+      "done": true
+    },
+    {
+      "title": "Dart Fundamentals",
+      "subtitle": "Language basics",
+      "done": true
+    },
+    {
+      "title": "Flutter UI Fundamentals",
+      "subtitle": "Widgets & layout",
+      "done": false
+    }
+  ]
+}
