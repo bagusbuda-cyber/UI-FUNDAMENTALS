@@ -10,13 +10,34 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
+  Widget buildStatCard(String value, String label, IconData icon) {
+    return Expanded(
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            children: [
+              Icon(icon),
+              const SizedBox(height: 6),
+              Text(
+                value,
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+              Text(label),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(
-          title: const Text('Flutter UI Fundamentals - Tahap 7'),
+          title: const Text('Flutter UI Fundamentals - Tahap 8'),
         ),
         body: Padding(
           padding: const EdgeInsets.all(16),
@@ -44,48 +65,14 @@ class MyApp extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 12),
-              Container(
-                margin: const EdgeInsets.symmetric(vertical: 4),
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  color: Colors.blue.shade50,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.blue.shade200),
-                ),
-                child: const Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('Ringkasan Modul'),
-                    Text(
-                      '3 Bagian',
-                      style: TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: const [
-                  Column(
-                    children: [
-                      Text('8', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                      Text('Widget'),
-                    ],
-                  ),
-                  Column(
-                    children: [
-                      Text('4', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                      Text('Layout'),
-                    ],
-                  ),
-                  Column(
-                    children: [
-                      Text('1', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                      Text('State'),
-                    ],
-                  ),
+                children: [
+                  buildStatCard('8', 'Widget', Icons.widgets),
+                  const SizedBox(width: 8),
+                  buildStatCard('4', 'Layout', Icons.view_quilt),
+                  const SizedBox(width: 8),
+                  buildStatCard('1', 'State', Icons.sync),
                 ],
               ),
             ],
